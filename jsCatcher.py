@@ -51,7 +51,11 @@ except ImportError:
 
 # Python 2 compatibility
 if sys.version_info[0] < 3:
-    reload(sys)
+    try:
+        reload(sys)  # Python 2
+    except NameError:
+        from importlib import reload  # Python 3
+        reload(sys)
     sys.setdefaultencoding('utf8')
 
 # Command line Arguments
