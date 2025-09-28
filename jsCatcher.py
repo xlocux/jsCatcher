@@ -83,7 +83,7 @@ def check_input(url):
 		else:
 			return (url+'/')
 	else:
-		print 'Error: protocol is missing (http,https)'
+		print('Error: protocol is missing (http,https)')
 		sys.exit(1)
 
 
